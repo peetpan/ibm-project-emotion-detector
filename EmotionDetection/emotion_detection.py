@@ -7,6 +7,16 @@ def emotion_detector(text_to_analyze):
     myobj = { "raw_document": { "text": text_to_analyze } }
     
     response = requests.post(url, json=myobj, headers=header)
+    # Error handling: blank input makes the API return status code 400
+    if response.status_code == 400:
+        return {
+            'anger': None,
+            'disgust': None,
+            'fear': None,
+            'joy': None,
+            'sadness': None,
+            'dominant_emotion': None,
+        }
     response_object = json.loads(response.text)
     emotions = response_object["emotionPredictions"][0]["emotion"]
     dominant_emotion = max(emotions, key=emotions.get)
